@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unser Fotoalbum</title>
+
+  <!-- Warme, weiche Schriftarten (mit Fallback, falls offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Weiche dekorative Farbkreise im Hintergrund -->
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <!-- ================= PASSWORT-BEREICH ================= -->
+  <main id="lock-screen" class="screen active">
+    <div class="lock-card">
+      <div class="heart-badge" aria-hidden="true">♥</div>
+
+      <h1>Ein kleines Geschenk für dich</h1>
+      <p class="subtitle">
+        Gib das geheime Lösungswort in die Kästchen ein, um dein persönliches Fotoalbum zu öffnen.
+      </p>
+
+      <!-- Hier erzeugt JavaScript die 24 Kästchen in 7 Wortgruppen -->
+      <div id="password-container" class="password-container" aria-label="Passworteingabe in 24 Kästchen"></div>
+
+      <p id="feedback-message" class="feedback-message" aria-live="polite"></p>
+
+      <div class="lock-actions">
+        <button id="unlock-btn" class="btn-primary" type="button">Album öffnen</button>
+        <button id="reset-btn" class="btn-ghost" type="button">Eingabe leeren</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FOTOALBUM-BEREICH ================= -->
+  <section id="album-screen" class="screen hidden" aria-hidden="true">
+    <header class="album-header">
+      <div class="header-inner">
+        <span class="eyebrow">Unsere schönsten Momente</span>
+        <h1>Für die beste Mama der Welt</h1>
+        <p class="album-intro">
+          Eine kleine Sammlung aus Erinnerungen, die mir ganz besonders am Herzen liegen.
+          Klicke auf ein Bild, um es in groß anzusehen.
+        </p>
+      </div>
+      <button id="lock-again-btn" class="btn-soft" type="button">Wieder schließen</button>
+    </header>
+
+    <!-- Hier erzeugt JavaScript die Foto-Karten -->
+    <div id="photo-grid" class="photo-grid"></div>
+
+    <footer class="album-footer">
+      <p>Mit ganz viel Liebe zusammengestellt ♥</p>
+    </footer>
+  </section>
+
+  <!-- ================= LIGHTBOX (GROSSANSICHT) ================= -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Schließen">×</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Vorheriges Bild">❮</button>
+
+    <div class="lightbox-content">
+      <div class="lightbox-img-wrapper">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-caption">
+        <span id="lightbox-date" class="photo-date"></span>
+        <h2 id="lightbox-title"></h2>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Nächstes Bild">❯</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
