@@ -1,36 +1,54 @@
 /* ==========================================================
    1. EIGENE BILDER & BESCHREIBUNGEN HIER EINTRAGEN
    ----------------------------------------------------------
-   Lege einfach einen Ordner "bilder" neben index.html an
-   und trage unten den Dateinamen ein (z. B. "bilder/urlaub.jpg").
-   Solange kein Bild eingetragen ist, erscheint ein warmer Platzhalter.
+   "datum" wird als rote Überschrift direkt unter dem Foto angezeigt.
    ========================================================== */
 const FOTOS = [
   {
-    bild: "", // z. B. "bilder/sommerurlaub.jpg"
-    datum: "Sommer 2024",
-    titel: "Unser liebster Urlaubstag",
-    beschreibung: "Hier kannst du eine kleine Geschichte oder Erinnerung zu diesem Bild aufschreiben."
+    bild: "bilder/alterUrlaub.jpg",
+    datum: "Urlaub 2023 in Kroatien",
+    beschreibung: "Urlaubsbild halt, gleich wirds spannender... Sieht aber schon warm aus."
   },
   {
-    bild: "", // z. B. "bilder/kaffee.jpg"
-    datum: "Herbst 2024",
-    titel: "Gemütlicher Nachmittag",
-    beschreibung: "Kaffee, Kuchen und ganz viel Lachen – genau solche Momente sind die schönsten."
+    bild: "bilder/penny.png",
+    datum: "Legendärer Pennymarkt Besuch",
+    beschreibung: "Der Captain zur See mit einem leicht beschwipsten Lächeln und bewaffnet mit 3 Dosen Astra meldet sich zum Dienst."
   },
   {
-    bild: "", // z. B. "bilder/weihnachten.jpg"
-    datum: "Winter 2024",
-    titel: "Gemeinsam im Warmen",
-    beschreibung: "Draußen war es kalt, aber zusammen war es einfach wunderschön gemütlich."
+    bild: "bilder/tequila.jpg",
+    datum: "Hörst du was?",
+    beschreibung: "Tequila kann doch ganz lecker sein... PS: der Song 'Tequila' von 'The Champs' eignet sich hervorragend für eine eindrucksvolle Karaokeeinlage"
   },
   {
-    bild: "", // z. B. "bilder/spaziergang.jpg"
-    datum: "Frühling 2025",
-    titel: "Sonne im Gesicht",
-    beschreibung: "Ein kleiner Ausflug ins Grüne, an den ich immer wieder gerne zurückdenke."
-  }
-  // Du kannst hier beliebig viele weitere Blöcke { bild: "...", datum: "...", titel: "...", beschreibung: "..." } anfügen!
+    bild: "bilder/ubootEins.jpg",
+    datum: "Der Captain zur See...",
+    beschreibung: "...hat beim Pennymarkt leider mit dem Tequila übertrieben und jetzt gehen wir unter!"
+  },
+  {
+    bild: "bilder/ubootZwei.jpg",
+    datum: "Beeindruckend!",
+    beschreibung: "Die Macht des Astra-Biers aus dem Pennymarkt konnte uns retten und der Captain zur See hat Das Uboot sicher ins Museum manövriert."
+  },
+  {
+    bild: "bilder/wandern.jpg",
+    datum: "Steiniger Weg",
+    beschreibung: "Da kommt man schon mal ins Schwitzen."
+  },
+  {
+    bild: "bilder/stich.jpg",
+    datum: "Abgestochen!",
+    beschreibung: "Naja, lieber so als anderst oder nicht?"
+  },
+  {
+    bild: "bilder/nature.jpeg",
+    datum: "Echt gut",
+    beschreibung: "Die kleinen Dinge des Lebens."
+  },
+  {
+    bild: "bilder/papaUrlaub.jpg",
+    datum: "Für immer und ewig!",
+    beschreibung: "Der Weg des Lebens den wir zusammen gehen, bis zum Horizont und darüber hinaus."
+  },
 ];
 
 /* ==========================================================
@@ -39,17 +57,16 @@ const FOTOS = [
 const PASSWORT_WOERTER = ["mama", "ich", "hab", "dich", "so", "doll", "lieb"];
 const PASSWORT_KOMPLETT = PASSWORT_WOERTER.join("").toLowerCase();
 
-// DOM-Elemente
 const lockScreen = document.getElementById("lock-screen");
 const albumScreen = document.getElementById("album-screen");
 const passwordContainer = document.getElementById("password-container");
 const feedbackMessage = document.getElementById("feedback-message");
 const unlockBtn = document.getElementById("unlock-btn");
 const resetBtn = document.getElementById("reset-btn");
-const lockAgainBtn = document.getElementById("lock-again-btn");
 const photoGrid = document.getElementById("photo-grid");
+const snowContainer = document.getElementById("snow-container");
+const magicContainer = document.getElementById("magic-container");
 
-// Lightbox-Elemente
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxDate = document.getElementById("lightbox-date");
@@ -61,11 +78,62 @@ const lightboxNext = document.getElementById("lightbox-next");
 
 let allInputs = [];
 let aktuellesBildIndex = 0;
+let istEntsperrt = false;
 
 /* ==========================================================
-   3. PASSWORT-KÄSTCHEN ERZEUGEN & STEUERN
+   3. SANFTER SCHNEEFALL & WEIHNACHTSZAUBER-FUNKEN
+   ========================================================== */
+function erstelleSchneeflocken() {
+  if (!snowContainer) return;
+  snowContainer.innerHTML = "";
+
+  for (let i = 0; i < 36; i++) {
+    const flocke = document.createElement("span");
+    flocke.className = "snowflake";
+
+    const groesse = 3 + Math.random() * 6;
+    const links = Math.random() * 100;
+    const dauer = 9 + Math.random() * 11;
+    const verzoegerung = Math.random() * -20;
+    const drift = (Math.random() - 0.5) * 70;
+    const deckkraft = 0.25 + Math.random() * 0.55;
+
+    flocke.style.width = `${groesse}px`;
+    flocke.style.height = `${groesse}px`;
+    flocke.style.left = `${links}vw`;
+    flocke.style.opacity = deckkraft.toFixed(2);
+    flocke.style.animationDuration = `${dauer}s`;
+    flocke.style.animationDelay = `${verzoegerung}s`;
+    flocke.style.setProperty("--drift", `${drift}px`);
+
+    snowContainer.appendChild(flocke);
+  }
+}
+
+function weihnachtszauberEffekt() {
+  if (!magicContainer) return;
+  const symbole = ["✦", "★", "❄", "✧"];
+
+  for (let i = 0; i < 28; i++) {
+    setTimeout(() => {
+      const funke = document.createElement("span");
+      funke.className = "magic-sparkle";
+      funke.textContent = symbole[i % symbole.length];
+      funke.style.left = `${15 + Math.random() * 70}vw`;
+      funke.style.top = `${35 + Math.random() * 45}vh`;
+      funke.style.fontSize = `${14 + Math.random() * 18}px`;
+
+      magicContainer.appendChild(funke);
+      setTimeout(() => funke.remove(), 1700);
+    }, i * 35);
+  }
+}
+
+/* ==========================================================
+   4. PASSWORT-KÄSTCHEN ERZEUGEN & STEUERN
    ========================================================== */
 function erstellePasswortKaestchen() {
+  if (!passwordContainer) return;
   passwordContainer.innerHTML = "";
   allInputs = [];
   let globalIndex = 0;
@@ -91,9 +159,8 @@ function erstellePasswortKaestchen() {
 
       const currentIndex = globalIndex;
 
-      // Eingabe verarbeiten
       input.addEventListener("input", (e) => {
-        // Nur Buchstaben übernehmen
+        if (istEntsperrt) return;
         const bereinigt = e.target.value.replace(/[^a-zA-ZäöüÄÖÜß]/g, "");
         e.target.value = bereinigt.slice(-1);
 
@@ -109,8 +176,8 @@ function erstellePasswortKaestchen() {
         }
       });
 
-      // Tastatursteuerung (Backspace, Pfeiltasten, Enter)
       input.addEventListener("keydown", (e) => {
+        if (istEntsperrt) return;
         if (e.key === "Backspace") {
           if (input.value === "" && currentIndex > 0) {
             e.preventDefault();
@@ -132,8 +199,8 @@ function erstellePasswortKaestchen() {
         }
       });
 
-      // Einfügen (Copy & Paste) über mehrere Kästchen erlauben
       input.addEventListener("paste", (e) => {
+        if (istEntsperrt) return;
         e.preventDefault();
         const eingefuegt = (e.clipboardData || window.clipboardData)
           .getData("text")
@@ -169,7 +236,6 @@ function erstellePasswortKaestchen() {
     passwordContainer.appendChild(wordGroup);
   });
 
-  // Fokus beim Start direkt ins erste Kästchen setzen
   if (allInputs.length > 0) {
     allInputs[0].focus();
   }
@@ -180,12 +246,15 @@ function sindAlleAusgefuellt() {
 }
 
 function statusZuruecksetzen() {
-  passwordContainer.classList.remove("error", "success");
-  feedbackMessage.classList.remove("error", "success");
-  feedbackMessage.textContent = "";
+  if (passwordContainer) passwordContainer.classList.remove("error", "success");
+  if (feedbackMessage) {
+    feedbackMessage.classList.remove("error", "success");
+    feedbackMessage.textContent = "";
+  }
 }
 
 function eingabeLeeren() {
+  if (istEntsperrt) return;
   allInputs.forEach((input) => {
     input.value = "";
     input.classList.remove("filled");
@@ -197,70 +266,79 @@ function eingabeLeeren() {
 }
 
 function pruefePasswort() {
+  if (istEntsperrt) return;
   const eingabe = allInputs.map((input) => input.value).join("").toLowerCase();
 
   if (eingabe.length < PASSWORT_KOMPLETT.length) {
-    zeigeFehler("Es fehlen noch ein paar Buchstaben.");
+    zeigeFehler("Es fehlen noch ein paar Buchstaben für den Weihnachtszauber.");
     const erstesLeeres = allInputs.find((input) => input.value.trim() === "");
     if (erstesLeeres) erstesLeeres.focus();
     return;
   }
 
   if (eingabe === PASSWORT_KOMPLETT) {
-    passwordContainer.classList.remove("error");
-    passwordContainer.classList.add("success");
-    feedbackMessage.classList.remove("error");
-    feedbackMessage.classList.add("success");
-    feedbackMessage.textContent = "Richtig! Das Fotoalbum öffnet sich … ♥";
+    istEntsperrt = true;
+
+    if (passwordContainer) {
+      passwordContainer.classList.remove("error");
+      passwordContainer.classList.add("success");
+    }
+    if (feedbackMessage) {
+      feedbackMessage.classList.remove("error");
+      feedbackMessage.classList.add("success");
+      feedbackMessage.textContent = "✦ Der Weihnachtszauber ist befreit! Frohe Weihnachten! ✦";
+    }
 
     allInputs.forEach((input) => (input.disabled = true));
+    if (unlockBtn) unlockBtn.disabled = true;
+    if (resetBtn) resetBtn.disabled = true;
+
+    weihnachtszauberEffekt();
 
     setTimeout(() => {
-      lockScreen.classList.add("fade-out");
-      setTimeout(() => {
-        lockScreen.classList.add("hidden");
-        lockScreen.classList.remove("fade-out");
+      if (lockScreen) lockScreen.classList.add("fade-out");
 
-        albumScreen.classList.remove("hidden");
-        albumScreen.setAttribute("aria-hidden", "false");
-        albumScreen.classList.add("fade-in");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 500);
-    }, 650);
+      setTimeout(() => {
+        if (lockScreen) {
+          lockScreen.classList.add("hidden");
+          lockScreen.style.display = "none";
+        }
+        if (albumScreen) {
+          albumScreen.classList.remove("hidden");
+          albumScreen.style.display = "block";
+          albumScreen.setAttribute("aria-hidden", "false");
+          albumScreen.classList.add("fade-in");
+        }
+        window.scrollTo(0, 0);
+      }, 550);
+    }, 800);
   } else {
     zeigeFehler("Das stimmt noch nicht ganz – versuch es noch einmal.");
   }
 }
 
 function zeigeFehler(text) {
-  passwordContainer.classList.remove("error");
-  // Animation neu auslösen
-  void passwordContainer.offsetWidth;
-  passwordContainer.classList.add("error");
-  feedbackMessage.classList.remove("success");
-  feedbackMessage.classList.add("error");
-  feedbackMessage.textContent = text;
-}
-
-function albumSchliessen() {
-  albumScreen.classList.add("hidden");
-  albumScreen.classList.remove("fade-in");
-  albumScreen.setAttribute("aria-hidden", "true");
-
-  lockScreen.classList.remove("hidden");
-  allInputs.forEach((input) => (input.disabled = false));
-  eingabeLeeren();
+  if (passwordContainer) {
+    passwordContainer.classList.remove("error");
+    void passwordContainer.offsetWidth;
+    passwordContainer.classList.add("error");
+  }
+  if (feedbackMessage) {
+    feedbackMessage.classList.remove("success");
+    feedbackMessage.classList.add("error");
+    feedbackMessage.textContent = text;
+  }
 }
 
 /* ==========================================================
-   4. FOTOALBUM & PLATZHALTER ERZEUGEN
+   5. FOTOALBUM & WEIHNACHTLICHE PLATZHALTER ERZEUGEN
    ========================================================== */
 function erstellePlatzhalterBild(nummer) {
   const farben = [
-    ["#f6e3da", "#e8c4b4"],
-    ["#f2e6d5", "#e2cca8"],
-    ["#e8efe5", "#ccd9c7"],
-    ["#f4e0de", "#e5c2be"]
+    ["#f6e5d5", "#e3c1a2"],
+    ["#e6efe8", "#c5d8cb"],
+    ["#f6e0dd", "#dfb7b2"],
+    ["#f5ecd7", "#e0cca0"]
   ];
   const [c1, c2] = farben[nummer % farben.length];
 
@@ -273,11 +351,10 @@ function erstellePlatzhalterBild(nummer) {
         </linearGradient>
       </defs>
       <rect width="800" height="600" fill="url(#g)"/>
-      <circle cx="400" cy="255" r="52" fill="#fffdf9" fill-opacity="0.65"/>
-      <path d="M376 244 h10 l6 -8 h16 l6 8 h10 a8 8 0 0 1 8 8 v24 a8 8 0 0 1 -8 8 h-48 a8 8 0 0 1 -8 -8 v-24 a8 8 0 0 1 8 -8 z" fill="none" stroke="#8c6d5c" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="400" cy="264" r="11" fill="none" stroke="#8c6d5c" stroke-width="3.5"/>
-      <text x="400" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#6d5649">Platz für dein Foto ${nummer + 1}</text>
-      <text x="400" y="384" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#8b7365">In script.js unter FOTOS einfügen</text>
+      <circle cx="400" cy="250" r="52" fill="#fffaf3" fill-opacity="0.72"/>
+      <text x="400" y="264" text-anchor="middle" font-size="40" fill="#a62c2b">✦</text>
+      <text x="400" y="346" text-anchor="middle" font-family="Georgia, serif" font-size="25" fill="#4a3028">Platz für dein Foto ${nummer + 1}</text>
+      <text x="400" y="380" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#70574d">In script.js unter FOTOS einfügen</text>
     </svg>
   `;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
@@ -290,9 +367,12 @@ function getBildQuelle(foto, index) {
 }
 
 function erstelleFotoalbum() {
+  if (!photoGrid) return;
   photoGrid.innerHTML = "";
 
   FOTOS.forEach((foto, index) => {
+    const ueberschrift = foto.ueberschrift || foto.datum || "";
+
     const card = document.createElement("article");
     card.className = "photo-card";
     card.tabIndex = 0;
@@ -302,9 +382,8 @@ function erstelleFotoalbum() {
 
     const img = document.createElement("img");
     img.src = getBildQuelle(foto, index);
-    img.alt = foto.titel || `Foto ${index + 1}`;
+    img.alt = ueberschrift || `Foto ${index + 1}`;
     img.loading = "lazy";
-    // Falls ein Dateipfad falsch ist, sanften Platzhalter zeigen
     img.onerror = () => {
       img.src = erstellePlatzhalterBild(index);
     };
@@ -314,19 +393,15 @@ function erstelleFotoalbum() {
     const info = document.createElement("div");
     info.className = "photo-info";
 
-    if (foto.datum) {
+    if (ueberschrift) {
       const dateEl = document.createElement("span");
       dateEl.className = "photo-date";
-      dateEl.textContent = foto.datum;
+      dateEl.textContent = ueberschrift;
       info.appendChild(dateEl);
     }
 
-    const titleEl = document.createElement("h2");
-    titleEl.textContent = foto.titel;
-    info.appendChild(titleEl);
-
     const descEl = document.createElement("p");
-    descEl.textContent = foto.beschreibung;
+    descEl.textContent = foto.beschreibung || "";
     info.appendChild(descEl);
 
     card.appendChild(frame);
@@ -345,9 +420,10 @@ function erstelleFotoalbum() {
 }
 
 /* ==========================================================
-   5. LIGHTBOX (GROSSANSICHT & BLÄTTERN)
+   6. LIGHTBOX (GROSSANSICHT & BLÄTTERN)
    ========================================================== */
 function oeffneLightbox(index) {
+  if (!lightbox) return;
   aktuellesBildIndex = index;
   aktualisiereLightboxInhalt();
   lightbox.classList.remove("hidden");
@@ -355,47 +431,58 @@ function oeffneLightbox(index) {
 }
 
 function schliesseLightbox() {
+  if (!lightbox) return;
   lightbox.classList.add("hidden");
   document.body.style.overflow = "";
 }
 
 function aktualisiereLightboxInhalt() {
   const foto = FOTOS[aktuellesBildIndex];
+  if (!foto) return;
+  const ueberschrift = foto.ueberschrift || foto.datum || "";
+
   lightboxImg.src = getBildQuelle(foto, aktuellesBildIndex);
-  lightboxImg.alt = foto.titel;
+  lightboxImg.alt = ueberschrift || `Foto ${aktuellesBildIndex + 1}`;
   lightboxImg.onerror = () => {
     lightboxImg.src = erstellePlatzhalterBild(aktuellesBildIndex);
   };
-  lightboxDate.textContent = foto.datum || "";
-  lightboxTitle.textContent = foto.titel || "";
-  lightboxDesc.textContent = foto.beschreibung || "";
+  if (lightboxDate) lightboxDate.textContent = ueberschrift;
+  if (lightboxTitle) lightboxTitle.style.display = "none";
+  if (lightboxDesc) lightboxDesc.textContent = foto.beschreibung || "";
+
+  // Buttons am Anfang und Ende deaktivieren
+  if (lightboxPrev) lightboxPrev.disabled = aktuellesBildIndex === 0;
+  if (lightboxNext) lightboxNext.disabled = aktuellesBildIndex === FOTOS.length - 1;
 }
 
 function naechstesBild(schritt) {
-  aktuellesBildIndex = (aktuellesBildIndex + schritt + FOTOS.length) % FOTOS.length;
+  const neuerIndex = aktuellesBildIndex + schritt;
+  if (neuerIndex < 0 || neuerIndex >= FOTOS.length) return;
+  aktuellesBildIndex = neuerIndex;
   aktualisiereLightboxInhalt();
 }
 
 // Event-Listener
-unlockBtn.addEventListener("click", pruefePasswort);
-resetBtn.addEventListener("click", eingabeLeeren);
-lockAgainBtn.addEventListener("click", albumSchliessen);
+if (unlockBtn) unlockBtn.addEventListener("click", pruefePasswort);
+if (resetBtn) resetBtn.addEventListener("click", eingabeLeeren);
+if (lightboxClose) lightboxClose.addEventListener("click", schliesseLightbox);
+if (lightboxPrev) lightboxPrev.addEventListener("click", () => naechstesBild(-1));
+if (lightboxNext) lightboxNext.addEventListener("click", () => naechstesBild(1));
 
-lightboxClose.addEventListener("click", schliesseLightbox);
-lightboxPrev.addEventListener("click", () => naechstesBild(-1));
-lightboxNext.addEventListener("click", () => naechstesBild(1));
-
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) schliesseLightbox();
-});
+if (lightbox) {
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) schliesseLightbox();
+  });
+}
 
 document.addEventListener("keydown", (e) => {
-  if (lightbox.classList.contains("hidden")) return;
+  if (!lightbox || lightbox.classList.contains("hidden")) return;
   if (e.key === "Escape") schliesseLightbox();
   if (e.key === "ArrowLeft") naechstesBild(-1);
   if (e.key === "ArrowRight") naechstesBild(1);
 });
 
 // Starten
+erstelleSchneeflocken();
 erstellePasswortKaestchen();
 erstelleFotoalbum();
