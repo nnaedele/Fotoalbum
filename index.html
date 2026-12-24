@@ -3,39 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unser Fotoalbum</title>
+  <title>Weihnachtsalbum</title>
 
-  <!-- Warme, weiche Schriftarten (mit Fallback, falls offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Weiche dekorative Farbkreise im Hintergrund -->
-  <div class="bg-blob blob-1" aria-hidden="true"></div>
-  <div class="bg-blob blob-2" aria-hidden="true"></div>
-  <div class="bg-blob blob-3" aria-hidden="true"></div>
+  <!-- Weihnachtliches Hintergrundbild + sanfte Lichtstimmung -->
+  <div class="bg-image" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Sanft rieselnder Schnee -->
+  <div id="snow-container" class="snow-container" aria-hidden="true"></div>
+
+  <!-- Funkel-Effekt beim Öffnen -->
+  <div id="magic-container" class="magic-container" aria-hidden="true"></div>
 
   <!-- ================= PASSWORT-BEREICH ================= -->
-  <main id="lock-screen" class="screen active">
+  <main id="lock-screen" class="screen">
     <div class="lock-card">
-      <div class="heart-badge" aria-hidden="true">♥</div>
+      <div class="festive-badge" aria-hidden="true">✦</div>
 
-      <h1>Ein kleines Geschenk für dich</h1>
+      <h1>Frohe Weihnachten</h1>
       <p class="subtitle">
-        Gib das geheime Lösungswort in die Kästchen ein, um dein persönliches Fotoalbum zu öffnen.
+        Gib das Passwort richtig ein, um den Weihnachtszauber zu befreien
       </p>
 
-      <!-- Hier erzeugt JavaScript die 24 Kästchen in 7 Wortgruppen -->
       <div id="password-container" class="password-container" aria-label="Passworteingabe in 24 Kästchen"></div>
 
       <p id="feedback-message" class="feedback-message" aria-live="polite"></p>
 
       <div class="lock-actions">
-        <button id="unlock-btn" class="btn-primary" type="button">Album öffnen</button>
+        <button id="unlock-btn" class="btn-primary" type="button">Weihnachtszauber befreien</button>
         <button id="reset-btn" class="btn-ghost" type="button">Eingabe leeren</button>
       </div>
     </div>
@@ -45,21 +48,21 @@
   <section id="album-screen" class="screen hidden" aria-hidden="true">
     <header class="album-header">
       <div class="header-inner">
-        <span class="eyebrow">Unsere schönsten Momente</span>
-        <h1>Für die beste Mama der Welt</h1>
+        <span class="eyebrow">✦ Frohe Weihnachten ✦</span>
+        <h1>Schöne Erinnerungen</h1>
         <p class="album-intro">
-          Eine kleine Sammlung aus Erinnerungen, die mir ganz besonders am Herzen liegen.
-          Klicke auf ein Bild, um es in groß anzusehen.
+          Vielen Dank dass du immer für mich da bist und für deine stetige Unterstützung und Fürsorge.
+          Ich hoffe der Kalender hat dir bis jetzt viel Freude gemacht und die Rätsel haben dir die Laune nicht zu arg verdorben.
+          Als kleines Dankeschön habe ich dir zum Abschluss zu Weihnachten ein paar Momente der letzten Jahre zusammengefasst. 
+          Bleib so wie du bist und hab schöne und kuschlige Weihnachtstage. Danke und Frohe Weihnachten!
         </p>
       </div>
-      <button id="lock-again-btn" class="btn-soft" type="button">Wieder schließen</button>
     </header>
 
-    <!-- Hier erzeugt JavaScript die Foto-Karten -->
     <div id="photo-grid" class="photo-grid"></div>
 
     <footer class="album-footer">
-      <p>Mit ganz viel Liebe zusammengestellt ♥</p>
+      <p>Fröhliche Weihnachten ♥</p>
     </footer>
   </section>
 
@@ -74,7 +77,6 @@
       </div>
       <div class="lightbox-caption">
         <span id="lightbox-date" class="photo-date"></span>
-        <h2 id="lightbox-title"></h2>
         <p id="lightbox-desc"></p>
       </div>
     </div>
